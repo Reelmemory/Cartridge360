@@ -5,6 +5,7 @@
     "tsBuildInfoFile": "../dist/types/server/tsconfig.tsbuildinfo",
     "customConditions": [],
     "types": ["node"],
+    "rewriteRelativeImportExtensions": true,
     "exactOptionalPropertyTypes": false,
     "rootDir": "../src/server"
   },

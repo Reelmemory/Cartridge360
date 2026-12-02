@@ -1,1 +1,183 @@
 @import 'tailwindcss';
+
+:root {
+  font-family: ui-monospace, 'Courier New', monospace;
+  color: #f5e4ae;
+  background: #171a29;
+}
+body {
+  margin: 0;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+button:focus-visible {
+  outline: 3px solid #fff9d8;
+  outline-offset: 2px;
+}
+.cabinet {
+  width: min(100%, 38rem);
+  margin: 0 auto;
+  padding: clamp(0.5rem, 3vw, 1rem);
+}
+.splash {
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+}
+.screen,
+.splash > .disc {
+  border: 4px solid #42465a;
+}
+.screen {
+  aspect-ratio: 4 / 3;
+  background: #14182d;
+}
+.disc {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: clamp(0.45rem, 3vw, 1.2rem);
+  background: #edc34f;
+  color: #211f36;
+}
+.title-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #211f36;
+  color: #ffe17a;
+  padding: 0.45rem 0.55rem;
+  font-weight: 900;
+  font-size: clamp(0.72rem, 3.8vw, 1.3rem);
+}
+.title-strip span,
+.disc-footer {
+  font-size: clamp(0.58rem, 2.8vw, 0.87rem);
+}
+.disc h1,
+.overlay h1 {
+  margin: 0.35em 0;
+  font-size: clamp(1.1rem, 6vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.disc-row {
+  min-height: 44px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1em 1fr auto;
+  gap: 0.35em;
+  align-items: center;
+  text-align: left;
+  padding: 0 0.4em;
+  border-block-start: 1px solid #a97831;
+  font-size: clamp(0.74rem, 3.8vw, 1.12rem);
+  font-weight: 800;
+}
+.disc-row:hover:not(:disabled),
+.disc-row:focus-visible {
+  background: #ffe17a;
+}
+:where(.disc) button:focus-visible {
+  outline-color: #211f36;
+}
+.disc-row span:last-child {
+  font-size: 0.75em;
+}
+.disc-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-weight: 800;
+}
+.play-screen {
+  position: relative;
+}
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  image-rendering: pixelated;
+}
+.hud {
+  position: absolute;
+  inset: 0.5rem 0.65rem auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  font-weight: 900;
+  font-size: clamp(0.75rem, 3.7vw, 1rem);
+  text-shadow: 2px 2px #14182d;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  align-content: center;
+  background: #14182ddd;
+}
+.overlay h1 {
+  text-align: center;
+  width: 100%;
+}
+.toolbar,
+.controller,
+.result-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+.action,
+.pad {
+  min-height: 44px;
+  border: 2px solid #77778a;
+  background: #262b40;
+  color: #ffeab0;
+  padding: 0.25rem 0.46rem;
+  font-weight: 800;
+  font-size: clamp(0.75rem, 3.1vw, 0.95rem);
+}
+.action:hover,
+.pad[data-pressed='true'] {
+  background: #4b5169;
+}
+.controller div {
+  display: flex;
+  gap: 0.3rem;
+}
+.pad {
+  min-width: clamp(44px, 13vw, 66px);
+  height: clamp(48px, 13vw, 66px);
+  touch-action: none;
+  user-select: none;
+  font-size: 1.25rem;
+}
+.hint {
+  margin: 0.55rem 0;
+  text-align: center;
+  font-size: clamp(0.68rem, 3.1vw, 0.85rem);
+}
+.score {
+  font-size: clamp(1.15rem, 6vw, 2rem);
+  font-weight: 900;
+}
+.result-actions {
+  justify-content: flex-start;
+}
+.boot .action {
+  align-self: flex-start;
+}
+.pad:disabled[data-pressed='true'] {
+  background: #262b40;
+}

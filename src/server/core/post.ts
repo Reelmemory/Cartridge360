@@ -2,6 +2,6 @@ import { reddit } from '@devvit/web/server';
 
 export const createPost = async () => {
   return await reddit.submitCustomPost({
-    title: 'cartridge360',
+    title: 'Cartridge 360 • Daily Game Disc',
   });
 };
